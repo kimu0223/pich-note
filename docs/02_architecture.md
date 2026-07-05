@@ -11,7 +11,7 @@
 | ORM | **Prisma** | スキーマ駆動でDB設計が明確。型安全 |
 | 認証 | **Supabase Auth** | メール + Google OAuth を数行で実装可能 |
 | AI | **Claude API (`@anthropic-ai/sdk`)** — モデル: `claude-opus-4-8` | 指導案生成・チャット相談。adaptive thinking + ストリーミング |
-| Markdown | **react-markdown + remark-gfm + shiki** | Zenn風の記事レンダリング |
+| Markdown | **react-markdown + remark-gfm + rehype-sanitize** | Zenn風の記事レンダリング + XSS対策。シンタックスハイライト(shiki)はフェーズ1cで導入予定 |
 | ホスティング | **Vercel** | Next.jsと最も相性が良い。無料枠で開始可能 |
 
 ## 2. システム構成図
@@ -108,5 +108,5 @@ sequenceDiagram
 ## 6. スケーラビリティの考慮
 
 - 記事閲覧はISR(60秒)でDB負荷を抑制
-- AI呼び出しはプロンプトキャッシュ(system部分に `cache_control`)でコスト削減
+- AI呼び出しはプロンプトキャッシュ(system部分に `cache_control`)でコスト削減(※systemが4096トークンを超えてから有効。詳細は [06_ai_design.md](06_ai_design.md) 参照)
 - 将来的に検索が重くなったら pg_trgm → 必要に応じて外部検索(Meilisearch等)
